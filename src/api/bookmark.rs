@@ -60,7 +60,7 @@ pub fn to_create_req(internal: &BookmarkToAdd) -> CreateBookmarkBody {
 
 pub fn to_update_req(internal: &BookmarkChanges) -> UpdateBookmarkBody {
     UpdateBookmarkBody {
-        // `url` field is not updatable by this implementation of the API
+        url: internal.url.clone(),
         title: internal.title.clone(),
         description: internal.description.clone(),
         notes: None,

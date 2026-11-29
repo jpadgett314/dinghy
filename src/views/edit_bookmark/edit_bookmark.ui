@@ -58,7 +58,6 @@
               <object class="AdwEntryRow" id="url_row">
                 <property name="title" translatable="yes">URL</property>
                 <property name="input-purpose">url</property>
-                <property name="sensitive">false</property>
               </object>
             </child>
             <child>
