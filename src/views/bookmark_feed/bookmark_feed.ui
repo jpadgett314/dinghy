@@ -36,6 +36,7 @@
                     <binding name="model">
                       <lookup name="model">BookmarkFeed</lookup>
                     </binding>
+                    <signal name="items-changed" handler="on_selection_changed" swapped="yes"/>
                     <signal name="selection-changed" handler="on_selection_changed" swapped="yes"/>
                   </object>
                 </property>

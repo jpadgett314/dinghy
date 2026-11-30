@@ -100,18 +100,8 @@ impl BookmarksPage {
             action_entry0(self, "select-all", Self::on_select_all_action),
             action_entry0(self, "clear-selection", Self::on_clear_selection_action),
             action_entry0(self, "cancel-batch-operation", Self::on_cancel_batch_operation_action),
-            action_entry1(
-                self,
-                "open-edit-dialog",
-                Some(glib::VariantTy::INT32),
-                Self::on_open_edit_dialog_action,
-            ),
-            action_entry1(
-                self,
-                "search",
-                Some(glib::VariantTy::STRING),
-                Self::on_search_bookmarks_action,
-            ),
+            action_entry1(self, "open-edit-dialog", Some(glib::VariantTy::INT32), Self::on_open_edit_dialog_action),
+            action_entry1(self, "search", Some(glib::VariantTy::STRING), Self::on_search_bookmarks_action),
         ];
 
         self.actions().add_action_entries(entries);
