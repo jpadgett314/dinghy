@@ -1,4 +1,4 @@
-use std::cell::OnceCell;
+use std::cell::{Cell, OnceCell};
 
 use adw::prelude::*;
 use adw::subclass::prelude::*;
@@ -21,6 +21,10 @@ mod imp {
         pub bookmark_storage: OnceCell<BookmarkStorage>,
         #[property(get, set, construct_only)]
         pub model: OnceCell<BookmarkCardModel>,
+        #[property(get, set)]
+        pub error: Cell<bool>,
+        #[property(get, set)]
+        pub pending: Cell<bool>,
         #[template_child]
         pub url_row: TemplateChild<adw::EntryRow>,
         #[template_child]
@@ -104,25 +108,40 @@ impl EditBookmarkDialog {
             tag_names: Some(imp.tags_row.tag_names().iter().map(|tag| tag.to_string()).collect()),
         };
 
-        imp.save_button.set_sensitive(false);
-
         let api = self.bookmark_storage();
         let obj = self.clone();
 
         glib::spawn_future_local(async move {
+            obj.set_pending(true);
             let result = gio::spawn_blocking(move || api.update(&changes)).await;
+            obj.set_pending(false);
             let success = matches!(result, Ok(Some(_)));
-            let message = if success {
-                gettext("Bookmark saved")
-            } else {
-                gettext("Failed to save bookmark")
-            };
-            let _ = obj.activate_action("win.toast", Some(&message.to_variant()));
-            obj.imp().save_button.set_sensitive(true);
+            obj.set_error(!success);
+
             if success {
+                obj.set_error(false);
+                let message = gettext("Bookmark saved");
+                let _ = obj.activate_action("win.toast", Some(&message.to_variant()));
                 let _ = obj.activate_action("client.refresh", None);
                 obj.close();
             }
         });
+    }
+
+    #[template_callback(function)]
+    fn is_not(value: bool) -> bool {
+        !value
+    }
+
+    #[template_callback(function)]
+    fn if_both(value1: bool, value2: bool) -> bool {
+        value1 && value2
+    }
+
+    #[template_callback(function)]
+    fn to_status_text(error: bool) -> String {
+        match error {
+            _ => gettext("Failed to save bookmark")
+        }
     }
 }

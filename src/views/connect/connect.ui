@@ -60,7 +60,7 @@
             <child>
               <object class="AdwBanner">
                 <binding name="revealed">
-                  <closure type="gboolean" function="both">
+                  <closure type="gboolean" function="if_both">
                     <closure type="gboolean" function="is_not">
                       <lookup name="pending">ConnectDialog</lookup>
                     </closure>

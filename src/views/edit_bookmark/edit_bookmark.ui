@@ -19,6 +19,11 @@
             </child>
             <child type="end">
               <object class="GtkButton" id="save_button">
+                <binding name="sensitive">
+                  <closure type="gboolean" function="is_not">
+                    <lookup name="pending">EditBookmarkDialog</lookup>
+                  </closure>
+                </binding>
                 <property name="child">
                   <object class="GtkBox">
                     <property name="margin-start">6</property>
@@ -29,7 +34,9 @@
                       <object class="AdwSpinner">
                         <property name="width-request">16</property>
                         <property name="height-request">16</property>
-                        <property name="visible" bind-source="save_button" bind-property="sensitive" bind-flags="sync-create|invert-boolean"/>
+                        <binding name="visible">
+                          <lookup name="pending">EditBookmarkDialog</lookup>
+                        </binding>
                       </object>
                     </child>
                     <child>
@@ -48,37 +55,59 @@
           </object>
         </child>
         <property name="content">
-          <object class="NaturalWidthShim">
-            <property name="natural-width">540</property>
-            <property name="child">
-              <object class="AdwPreferencesPage">
-                <child>
-                  <object class="AdwPreferencesGroup">
+          <object class="GtkBox">
+            <property name="orientation">vertical</property>
+            <child>
+              <object class="AdwBanner">
+                <binding name="revealed">
+                  <closure type="gboolean" function="if_both">
+                    <closure type="gboolean" function="is_not">
+                      <lookup name="pending">EditBookmarkDialog</lookup>
+                    </closure>
+                    <lookup name="error">EditBookmarkDialog</lookup>
+                  </closure>
+                </binding>
+                <binding name="title">
+                  <closure type="gchararray" function="to_status_text">
+                    <lookup name="error">EditBookmarkDialog</lookup>
+                  </closure>
+                </binding>
+              </object>
+            </child>
+            <child>
+              <object class="NaturalWidthShim">
+                <property name="natural-width">540</property>
+                <property name="child">
+                  <object class="AdwPreferencesPage">
                     <child>
-                      <object class="AdwEntryRow" id="url_row">
-                        <property name="title" translatable="yes">URL</property>
-                        <property name="input-purpose">url</property>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="AdwEntryRow" id="name_row">
-                        <property name="title" translatable="yes">Name</property>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="AdwEntryRow" id="description_row">
-                        <property name="title" translatable="yes">Description</property>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="TagEntryRow" id="tags_row">
-                        <property name="title" translatable="yes">Tags</property>
+                      <object class="AdwPreferencesGroup">
+                        <child>
+                          <object class="AdwEntryRow" id="url_row">
+                            <property name="title" translatable="yes">URL</property>
+                            <property name="input-purpose">url</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwEntryRow" id="name_row">
+                            <property name="title" translatable="yes">Name</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwEntryRow" id="description_row">
+                            <property name="title" translatable="yes">Description</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="TagEntryRow" id="tags_row">
+                            <property name="title" translatable="yes">Tags</property>
+                          </object>
+                        </child>
                       </object>
                     </child>
                   </object>
-                </child>
+                </property>
               </object>
-            </property>
+            </child>
           </object>
         </property>
       </object>

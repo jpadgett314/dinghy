@@ -166,7 +166,7 @@ impl ConnectDialog {
     }
 
     #[template_callback(function)]
-    fn both(value1: bool, value2: bool) -> bool {
+    fn if_both(value1: bool, value2: bool) -> bool {
         value1 && value2
     }
 
