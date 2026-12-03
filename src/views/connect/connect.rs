@@ -7,6 +7,7 @@ use gtk::{gio, glib};
 use linkding::ListBookmarksArgs;
 
 use crate::api::{ApiError, Connection};
+use crate::util::NaturalWidthShim;
 
 mod imp {
     use super::*;
@@ -38,6 +39,7 @@ mod imp {
         type ParentType = adw::Dialog;
 
         fn class_init(klass: &mut Self::Class) {
+            NaturalWidthShim::ensure_type();
             klass.bind_template();
             klass.bind_template_instance_callbacks();
         }

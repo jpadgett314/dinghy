@@ -4,8 +4,7 @@
   <requires lib="Adw" version="1.9"/>
   <template class="ConnectDialog" parent="AdwDialog">
     <property name="title" translatable="yes">Connect Instance</property>
-    <property name="content-width">540</property>
-    <property name="follows-content-size">False</property>
+    <property name="follows-content-size">True</property>
     <property name="child">
       <object class="AdwToolbarView">
         <child type="top">
@@ -78,29 +77,33 @@
               </object>
             </child>
             <child>
-              <object class="AdwPreferencesGroup">
-                <property name="margin-top">12</property>
-                <property name="margin-bottom">24</property>
-                <property name="margin-start">24</property>
-                <property name="margin-end">24</property>
-                <property name="valign">start</property>
-                <property name="title" translatable="yes">Credentials</property>
-                <binding name="sensitive">
-                  <closure type="gboolean" function="is_not">
-                    <lookup name="pending">ConnectDialog</lookup>
-                  </closure>
-                </binding>
-                <child>
-                  <object class="AdwEntryRow" id="api_url_row">
-                    <property name="title" translatable="yes">Instance URL</property>
-                    <property name="input-purpose">url</property>
+              <object class="NaturalWidthShim">
+                <property name="natural-width">540</property>
+                <property name="child">
+                  <object class="AdwPreferencesPage">
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <property name="title" translatable="yes">Credentials</property>
+                        <binding name="sensitive">
+                          <closure type="gboolean" function="is_not">
+                            <lookup name="pending">ConnectDialog</lookup>
+                          </closure>
+                        </binding>
+                        <child>
+                          <object class="AdwEntryRow" id="api_url_row">
+                            <property name="title" translatable="yes">Instance URL</property>
+                            <property name="input-purpose">url</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwPasswordEntryRow" id="api_token_row">
+                            <property name="title" translatable="yes">API Token</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
                   </object>
-                </child>
-                <child>
-                  <object class="AdwPasswordEntryRow" id="api_token_row">
-                    <property name="title" translatable="yes">API Token</property>
-                  </object>
-                </child>
+                </property>
               </object>
             </child>
           </object>

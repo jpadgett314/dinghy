@@ -4,7 +4,7 @@
   <requires lib="Adw" version="1.9"/>
   <template class="AddBookmarkDialog" parent="AdwDialog">
     <property name="title" translatable="yes">Add Bookmark</property>
-    <property name="content-width">540</property>
+    <property name="follows-content-size">True</property>
     <property name="child">
       <object class="AdwToolbarView">
         <child type="top">
@@ -48,31 +48,43 @@
           </object>
         </child>
         <property name="content">
-          <object class="AdwPreferencesGroup">
-            <property name="margin-top">24</property>
-            <property name="margin-bottom">24</property>
-            <property name="margin-start">24</property>
-            <property name="margin-end">24</property>
-            <property name="valign">start</property>
+          <object class="GtkBox">
+            <property name="orientation">vertical</property>
             <child>
-              <object class="AdwEntryRow" id="url_row">
-                <property name="title" translatable="yes">URL</property>
-                <property name="input-purpose">url</property>
-              </object>
+              <object class="AdwBanner" id="banner"/>
             </child>
             <child>
-              <object class="AdwEntryRow" id="name_row">
-                <property name="title" translatable="yes">Name</property>
-              </object>
-            </child>
-            <child>
-              <object class="AdwEntryRow" id="description_row">
-                <property name="title" translatable="yes">Description</property>
-              </object>
-            </child>
-            <child>
-              <object class="TagEntryRow" id="tags_row">
-                <property name="title" translatable="yes">Tags</property>
+              <object class="NaturalWidthShim">
+                <property name="natural-width">540</property>
+                <property name="child">
+                  <object class="AdwPreferencesPage">
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <child>
+                          <object class="AdwEntryRow" id="url_row">
+                            <property name="title" translatable="yes">URL</property>
+                            <property name="input-purpose">url</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwEntryRow" id="name_row">
+                            <property name="title" translatable="yes">Name</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwEntryRow" id="description_row">
+                            <property name="title" translatable="yes">Description</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="TagEntryRow" id="tags_row">
+                            <property name="title" translatable="yes">Tags</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </property>
               </object>
             </child>
           </object>

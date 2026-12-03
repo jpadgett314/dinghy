@@ -5,8 +5,8 @@ use adw::subclass::prelude::*;
 use gtk::glib;
 
 use crate::models::{BatchUpdate, TagOperation};
-use crate::widgets::TagEntryRow;
 use crate::util::NaturalWidthShim;
+use crate::widgets::TagEntryRow;
 
 type ApplyCallback = Box<dyn FnOnce(BatchUpdate)>;
 
