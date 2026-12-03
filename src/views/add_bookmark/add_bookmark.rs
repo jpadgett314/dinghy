@@ -6,7 +6,7 @@ use gettextrs::gettext;
 use gtk::{gio, glib};
 
 use crate::api::{BookmarkToAdd, BookmarkStorage};
-use crate::util::NaturalWidthShim;
+use crate::util::{fix_url, NaturalWidthShim};
 use crate::widgets::TagEntryRow;
 
 mod imp {
@@ -85,8 +85,11 @@ impl AddBookmarkDialog {
     fn on_create_clicked(&self) {
         let imp = self.imp();
 
+        let url: String = fix_url(&imp.url_row.text().as_str());
+        imp.url_row.set_text(&url);
+
         let bookmark = BookmarkToAdd {
-            url: imp.url_row.text().to_string(),
+            url,
             title: Some(imp.name_row.text().to_string()),
             description: Some(imp.description_row.text().to_string()),
             tag_names: Some(imp.tags_row.tag_names().iter().map(|tag| tag.to_string()).collect()),

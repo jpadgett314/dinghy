@@ -5,9 +5,9 @@ use adw::subclass::prelude::*;
 use gettextrs::gettext;
 use gtk::{gio, glib};
 
-use crate::api::{BookmarkStorage, BookmarkChanges};
+use crate::api::{Bookmark, BookmarkStorage, BookmarkChanges};
 use crate::models::BookmarkCardModel;
-use crate::util::NaturalWidthShim;
+use crate::util::{fix_url, NaturalWidthShim};
 use crate::widgets::TagEntryRow;
 
 mod imp {
@@ -98,11 +98,15 @@ impl EditBookmarkDialog {
     #[template_callback]
     fn on_save_clicked(&self) {
         let imp = self.imp();
+
         imp.tags_row.commit_pending();
+
+        let url = fix_url(&imp.url_row.text().as_str());
+        imp.url_row.set_text(&url);
 
         let changes = BookmarkChanges {
             id: imp.model.get().unwrap().id(),
-            url: Some(imp.url_row.text().to_string()),
+            url: Some(url.clone()),
             title: Some(imp.name_row.text().to_string()),
             description: Some(imp.description_row.text().to_string()),
             tag_names: Some(imp.tags_row.tag_names().iter().map(|tag| tag.to_string()).collect()),
@@ -119,6 +123,8 @@ impl EditBookmarkDialog {
             obj.set_error(!success);
 
             if success {
+                update_from(obj.imp().model.get().unwrap(), &result.unwrap().unwrap());
+
                 obj.set_error(false);
                 let message = gettext("Bookmark saved");
                 let _ = obj.activate_action("win.toast", Some(&message.to_variant()));
@@ -145,3 +151,13 @@ impl EditBookmarkDialog {
         }
     }
 }
+
+fn update_from(model: &BookmarkCardModel, src: &Bookmark) {
+    let Bookmark { id: _, url, title, description, tag_names, favicon_url: _ } = src;
+
+    model.set_url(url.as_ref());
+    model.set_title(title.as_ref());
+    model.set_description(description.as_ref());
+    model.set_tag_names(glib::StrV::from(tag_names.clone()));
+}
+

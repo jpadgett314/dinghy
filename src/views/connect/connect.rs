@@ -7,7 +7,7 @@ use gtk::{gio, glib};
 use linkding::ListBookmarksArgs;
 
 use crate::api::{ApiError, Connection};
-use crate::util::NaturalWidthShim;
+use crate::util::{fix_url, NaturalWidthShim};
 
 mod imp {
     use super::*;
@@ -117,6 +117,8 @@ impl ConnectDialog {
         let Some(connection) = self.connection() else {
             return;
         };
+
+        self.imp().api_url_row.set_text(&fix_url(&self.imp().api_url_row.text()));
 
         self.set_pending(true);
 
