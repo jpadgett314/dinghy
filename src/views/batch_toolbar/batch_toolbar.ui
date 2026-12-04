@@ -144,6 +144,16 @@
                     </style>
                   </object>
                 </child>
+                <child>
+                  <object class="GtkButton">
+                    <property name="action-name">bookmarks.launch-selected</property>
+                    <property name="icon-name">external-link-symbolic</property>
+                    <property name="tooltip-text" translatable="yes">Launch Selected</property>
+                    <style>
+                      <class name="flat"/>
+                    </style>
+                  </object>
+                </child>
               </object>
             </property>
           </object>

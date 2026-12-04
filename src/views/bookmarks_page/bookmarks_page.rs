@@ -97,6 +97,7 @@ impl BookmarksPage {
             action_entry0(self, "open-add-dialog", Self::on_open_add_dialog_action),
             action_entry0(self, "edit-selected", Self::on_edit_selected_action),
             action_entry0(self, "delete-selected", Self::on_delete_selected_action),
+            action_entry0(self, "launch-selected", Self::on_launch_selected_action),
             action_entry0(self, "select-all", Self::on_select_all_action),
             action_entry0(self, "clear-selection", Self::on_clear_selection_action),
             action_entry0(self, "cancel-batch-operation", Self::on_cancel_batch_operation_action),
@@ -134,6 +135,22 @@ impl BookmarksPage {
     fn batch_operation_active(&self) -> bool {
         self.batch_operation()
             .is_some_and(|operation| operation.active())
+    }
+
+    fn on_launch_selected_action(&self) {
+        if self.batch_operation_active() {
+            return;
+        }
+
+        let bookmarks = self.imp().bookmark_feed.selected_bookmarks();
+        if bookmarks.is_empty() {
+            return;
+        }
+
+        let parent = self.root().and_downcast::<gtk::Window>();
+        for bookmark in bookmarks {
+            bookmark.open(parent.as_ref());
+        }
     }
 
     fn on_edit_selected_action(&self) {
