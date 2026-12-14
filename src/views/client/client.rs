@@ -6,7 +6,7 @@ use gtk::{gio, glib};
 
 use crate::api::Connection;
 use crate::models::ToolbarModel;
-use crate::util::action_entry0;
+use crate::util::{action_entry0, action_entry1};
 use crate::views::BookmarksPage;
 
 mod imp {
@@ -63,10 +63,6 @@ mod imp {
             self.obj().setup_gactions();
 
             self.toolbar_bindings
-                .bind("query", &*self.search_entry, "text")
-                .bidirectional()
-                .build();
-            self.toolbar_bindings
                 .bind("searchbar-open", &*self.search_toggle_button, "active")
                 .bidirectional()
                 .build();
@@ -96,7 +92,32 @@ impl DinghyClient {
     fn setup_gactions(&self) {
         self.actions().add_action_entries([
             action_entry0(self, "refresh", Self::refresh),
+            action_entry1(self, "search", Some(glib::VariantTy::STRING), Self::on_search_action),
         ]);
+    }
+
+    fn on_search_action(&self, param: Option<&glib::Variant>) {
+        let query = param.unwrap().get::<String>().unwrap();
+        let Some(toolbar) = self.toolbar_model() else {
+            return;
+        };
+
+        self.imp().search_entry.set_property("text", &query);
+        toolbar.set_query(query);
+        toolbar.set_searchbar_open(true);
+    }
+
+    #[template_callback]
+    fn on_search_changed(&self, entry: &gtk::SearchEntry) {
+        if let Some(toolbar) = self.toolbar_model() {
+            toolbar.set_query(entry.text().to_string());
+        }
+    }
+
+    #[template_callback]
+    fn on_retry_clicked(&self) {
+        self.imp().status_stack.set_visible_child_name("content");
+        self.refresh();
     }
 
     #[template_callback(function)]
@@ -110,12 +131,6 @@ impl DinghyClient {
     #[template_callback(function)]
     fn invert_bool(value: bool) -> bool {
         !value
-    }
-
-    #[template_callback]
-    fn on_retry_clicked(&self) {
-        self.imp().status_stack.set_visible_child_name("content");
-        self.refresh();
     }
 
     pub fn bookmarks(&self) -> BookmarksPage {

@@ -88,6 +88,7 @@
             <child>
               <object class="GtkSearchEntry" id="search_entry">
                 <property name="search-delay">100</property>
+                <signal name="search-changed" handler="on_search_changed" swapped="yes"/>
               </object>
             </child>
           </object>

@@ -60,6 +60,6 @@ impl BookmarkTag {
     pub fn on_clicked(&self) {
         let label = self.imp().tag_name.borrow();
         let query = format!("#{}", label).to_variant();
-        let _ = self.activate_action("bookmarks.search", Some(&query));
+        let _ = self.activate_action("client.search", Some(&query));
     }
 }
