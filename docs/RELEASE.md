@@ -17,7 +17,7 @@ Format: `X.Y.Z[~modifier.#]`
 > [!NOTE]
 > Prerelease version modifiers must use the tilde (~) to ensure that stable versions supercede them.
 
-Entries with with prerelease modifiers (`-alpha`, `-beta`) should be collapsed into the next stable release entry.
+Entries with with prerelease modifiers (`~alpha`, `~beta`) should be collapsed into the next stable release entry.
 
 ## 3. Tag in Git
 
