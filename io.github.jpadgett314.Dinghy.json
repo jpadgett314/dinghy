@@ -31,8 +31,8 @@
             "sources" : [
                 {
                     "type" : "archive",
-                    "url" : "https://github.com/jpadgett314/dinghy/releases/download/v0.1.0/dinghy-0.1.0.tar.xz",
-                    "sha256" : "b92847ab272c246c925d1cff29b11432258d2cd1998939d42ab268fea6de155a"
+                    "url" : "https://github.com/jpadgett314/dinghy/releases/download/v0.2.0/dinghy-0.2.0.tar.xz",
+                    "sha256" : "b5da42746dc473bff3c285e42b0dde4cea83f6acb32b9d5ce9d403c390d54fdd"
                 }
             ]
         }
